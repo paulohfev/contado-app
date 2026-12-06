@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import "./globals.css";
+import QueryProvider from "./providers/QueryProvider/QueryProvider";
 import AppTheme from "./theme/AppTheme";
 
 const geistSans = Geist({
@@ -27,7 +28,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body>
         <AppRouterCacheProvider>
-          <AppTheme>{children}</AppTheme>
+          <AppTheme>
+            <QueryProvider>{children}</QueryProvider>
+          </AppTheme>
         </AppRouterCacheProvider>
       </body>
     </html>
