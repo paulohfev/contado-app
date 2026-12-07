@@ -11,13 +11,15 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ### Global conventions
 - Globally used components, or components with the potential for global use, are placed inside the `components/ui` directory inside `app`.
 
-- Every component, globally or more locally-scoped or tied to another, are placed inside their own directories. Other related modules are also placed inside. For example:
+- Every component, globally or more locally-scoped or tied to another, are placed inside their own directories. Other related modules are also placed inside.
 ```
 .components/
 ├── ui/
 │   └── Box
 │       └── Box.tsx
 │       └── styles.ts
+|       └── __tests__
+|           └── Box.test.tsx
 ```
 
 ### Material UI (MUI)
@@ -130,5 +132,19 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
   export default Button
 ```
+
+## Testing Conventions
+
+### File naming
+
+Test files should be named after their respective component or module, for example:
+1. Navbar.tsx (component) -> Navbar.test.tsx
+2. formatNumber (utility) -> formatNumber.test.tsx
+
+### File location
+
+- Unit testing files should be placed in the same common directory as their respective component or module, inside a file named `__tests__`.
+- Integration testing files, testing the connections between one or module components, modules or flows, should be placed inside a `__tests__` folder in the root of the project, under a subdirectory named `integration`.
+- End-to-end testing files, testing the outcome of interactions between one or module components, modules or flows, should be placed inside a `__tests__` folder in the root of the project, under a subdirectory named `e2e`.
 
 <!-- END:nextjs-agent-rules -->
